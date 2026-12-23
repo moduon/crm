@@ -19,8 +19,17 @@
         <field name="inherit_id" ref="crm.quick_create_opportunity_form" />
         <field name="priority" eval="99" />
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='phone']" position="after">
-                <field name="date_deadline" required="type == 'opportunity'" />
+            <xpath expr="//field[@name='phone']/.." position="after">
+                <div class="d-flex align-items-center" colspan="2">
+                    <i class="oi" data-icon="calendar_today" title="Expected Closing" />
+                    <field
+                        name="date_deadline"
+                        placeholder="Expected Closing"
+                        nolabel="1"
+                        class="o_field_highlight"
+                        required="type == 'opportunity'"
+                    />
+                </div>
             </xpath>
         </field>
     </record>
